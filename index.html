@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coimbatore Tourism</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header>
+        <h1>Coimbatore Tourism</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+   
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="destinations">
+            <h2>Popular Destinations</h2>
+            <div class="card-container">
+                    <div class="card" onclick="openModal('perur')">
+                        <img src="assets/perur.jpeg" alt="Perur Kovil">
+                        <h3>Perur Kovil</h3>
+                        <p>Ancient temple known for its stunning architecture and spiritual significance.</p>
+                    </div>
+                    <div class="card" onclick="openModal('marudhamalai')">
+                        <img src="assets/marudhamalai.jpg" alt="Marudhamalai Kovil">
+                        <h3>Marudhamalai Kovil</h3>
+                        <p>Hill temple dedicated to Lord Murugan, offering panoramic views of Coimbatore.</p>
+                    </div>
+                    <div class="card" onclick="openModal('siruvani')">
+                        <img src="assets/siruvani.jpg" alt="Siruvani">
+                        <h3>Siruvani</h3>
+                        <p>Famous for its dam and waterfalls, surrounded by lush forests and scenic beauty.</p>
+                    </div>
+                    <div class="card" onclick="openModal('kovai_kutralam')">
+                        <img src="assets/kovai_kutralam.jpeg" alt="Kovai Kutralam">
+                        <h3>Kovai Kutralam</h3>
+                        <p>A picturesque waterfall and picnic spot, perfect for nature lovers.</p>
+                    </div>
+                    <div class="card" onclick="openModal('Brookefields')">
+                        <img src="assets/brookefields.jpeg" alt="Kovai Kutralam">
+                        <h3>Brookefields</h3>
+                        <p>The mall features a wide variety of shops, with national and international brands for apparel, footwear, accessories, electronics, and home decor. Anchor stores include Westside and Lifestyle.</p>
+                    </div>
+                    <div class="card" onclick="openModal('Ukkadamlake')">
+                        <img src="assets/ukkadamlake.jpeg" alt="ukkadam lake">
+                        <h3>Ukkadam lake</h3>
+                        <p>Ukkadam Lake, also known as Ukkadam Periyakulam, is a major lake in Coimbatore, South India. Once polluted and encroached, it has been revitalized under the city's Smart City Mission and is now a popular recreational and tourist spot. </p>
+                    </div>
+                    <div class="card" onclick="openModal('blackthunder')">
+                        <img src="assets/blackthunder.jpeg" alt="Black Thunder">
+                        <h3>Black Thunder</h3>
+                        <p>Black Thunder is a water and amusement park located in Mettupalayam, about 40 km north of Coimbatore on the highway to Ooty.</p>
+                    </div>
+                    <div class="card" onclick="openModal('Valparai')">
+                        <img src="assets/valparai.jpeg" alt="Valparai">
+                        <h3>Valparai</h3>
+                        <p>Valparai is a scenic hill station located in the Anaimalai Hills of the Western Ghats, in the Coimbatore district of Tamil Nadu. </p>
+                    </div>
+                    <div class="card" onclick="openModal('perurlake')">
+                        <img src="assets/perurlake.jpeg" alt="Perur Lake">
+                        <h3>Perur Lake</h3>
+                        <p>Perur Lake is an ancient wetland located on the southwestern edge of Coimbatore, Tamil Nadu. Part of the Noyyal River basin, the lake was reportedly commissioned by Chola kings in the 8th and 9th centuries. </p>
+                    </div>
+                    <div class="card" onclick="openModal('carmuseum')">
+                        <img src="assets/carmuseum.jpeg" alt="Perur Lake">
+                        <h3>Car Museum</h3>
+                        <p>The prominent car museum in Coimbatore is the Gedee Car Museum, part of the larger G.D. Naidu Museums complex.</p>
+                    </div>
+                </div>
+                <!-- Modals for card details -->
+                <div id="modal-bg" class="modal-bg" style="display:none;">
+                    <div id="modal-content" class="modal-content">
+                        <span class="close-btn" onclick="closeModal()">&times;</span>
+                        <div id="modal-details"></div>
+                    </div>
+                </div>
+        <footer>
+            <p>&copy; 2025 Explore Tourism. All rights reserved.</p>
+        </footer>
+        <script>
+        // Card details data
+        const cardDetails = {
+            perur: {
+                title: 'Perur Kovil',
+                img: 'assets/perur.jpeg',
+                desc: 'The Perur Pateeswarar Temple is an ancient Hindu temple dedicated to Lord Shiva, located on the banks of the Noyyal River in Perur, Coimbatore, Tamil Nadu. It was originally built by the Chola emperor Karikala in the 2nd century CE and later expanded by the Imperial Cholas during the 10th and 11th centuries. The presiding deity is Lord Patteeswarar (Shiva) in the form of a self-manifested Swayambu Lingam, worshipped along with his consort Pachainayaki (Parvati).',
+                location: 'Location: Perur, Coimbatore, Tamil Nadu'
+            },
+            marudhamalai: {
+                title: 'Marudhamalai Kovil',
+                img: 'assets/marudhamalai.jpg',             
+                desc: 'The Marudhamalai Temple, also known as the Arulmigu Subramaniaswamy Temple, is a renowned 12th-century hill shrine dedicated to Lord Murugan, located atop a granite hill in the Western Ghats near Coimbatore. Revered as the seventh abode of Lord Murugan, the temple is steeped in mythology, with legends stating that the divine cow Kamadenu once grazed and drank from its holy springs. ',
+                Location: 'Location: Marudhamalai, Coimbatore, Tamil Nadu'
+            },
+            siruvani: {
+                title: 'Siruvani',
+                img: 'assets/siruvani.jpg',
+                desc: 'The Siruvani Dam, located in Kerala’s Palakkad district across the Siruvani River, primarily serves as the main source of drinking water for Coimbatore, Tamil Nadu, under a 1973 interstate agreement. Surrounded by reserve forests, lush landscapes, and ecotourism attractions such as waterfalls, trekking trails, and the 150-year-old Pattiyar Bungalow, the dam is also a popular tourist destination. ',
+                location: 'Location: Siruvani, Coimbatore, Tamil Nadu'
+            },
+            kovai_kutralam: {
+                title: 'Kovai Kutralam',
+                img: 'assets/kovai_kutralam.jpeg',                  
+                desc : 'Kovai Kutralam is a waterfall and a scenic spot located approximately 30-32 kilometers from Coimbatore, in the Western Ghats near the Siruvani hills. It offers a refreshing experience with its clear, chilled waters, surrounded by lush greenery, and is managed by the Tamil Nadu Forest Department. Visitors can enjoy nature, trekking, and bird watching, but they must obtain permission, respect the "no plastic" policy, and are restricted to designated times and transport.',
+                location: 'Location: Near Siruvani, Coimbatore, Tamil Nadu'
+            },
+            Brookefields: {
+                title: 'Brookefields',
+                img: 'assets/brookefields.jpeg',                  
+                desc : 'Brookefields is a prominent shopping mall in Coimbatore, Tamil Nadu, inaugurated in May 2009 and located on Dr. Krishnaswamy Mudaliyar Road (Brookebond Road). It serves as a major shopping and entertainment hub for both locals and tourists, housing a wide range of national and international retail outlets such as Lifestyle, Marks & Spencer, Westside, Levi’s, and U.S. Polo Assn. The mall is also well known for its leisure and entertainment options, featuring a six-screen PVR Cinemas multiplex, Fun City arcade and gaming zone, and a bowling alley.',
+                location: 'Location: 67-71, Dr. Krishnaswamy Mudaliyar Rd, Brookefields, Coimbatore'
+            },
+            Ukkadamlake : {
+                title: 'Ukkadamlake',
+                img: 'assets/ukkadamlake.jpeg',                  
+                desc : 'Ukkadam Lake, also known as Ukkadam Periyakulam, is a major water body in Coimbatore and part of a chain of 24 interconnected lakes fed by the Noyyal River that historically played a key role in flood control and groundwater recharge. Once heavily polluted due to siltation, garbage dumping, and sewage inflow, the lake underwent significant restoration beginning in 2013 through desilting, removal of encroachments, and later large-scale rejuvenation under the Smart City Mission, which freed nearly 28 acres for public use and introduced modern amenities.',
+                location: 'Location: It is located near the Ukkadam Bus Terminal, which is a major city transport hub.'
+            },
+            blackthunder : {
+                title: 'blackthunder',
+                img: 'assets/blackthunder.jpeg',                  
+                desc : 'Black Thunder refers to two distinct yet popular attractions: one is Black Thunder Theme Park, a major amusement and water park located in Mettupalayam on the Ooty highway near Coimbatore, Tamil Nadu, at the foothills of the Nilgiri Hills. Known as one of Asia’s largest water theme parks, it features a wide range of rides including water slides, a wave pool, a lazy river, and various dry attractions, making it a favorite summer destination. The park also houses the luxury Avana Resort, offering comfortable accommodations with scenic mountain views.',
+                location: 'Location:  Highway to Ooty, near Coimbatore, Tamil Nadu, India.'
+            },
+            Valparai : {
+                title: 'valparai',
+                img: 'assets/valparai.jpeg',                  
+                desc : 'Valparai, nestled in the Anaimalai Hills of the Western Ghats in Coimbatore district, Tamil Nadu, is a serene hill station celebrated for its sprawling tea and coffee plantations, dense forests, and rich wildlife. Surrounded by the Anaimalai Tiger Reserve (Indira Gandhi Wildlife Sanctuary), it is home to elephants, tigers, and the rare lion-tailed macaque, making it a paradise for nature lovers. Popular attractions include the vast tea estates, the majestic Sholayar Dam (Asia’s second-largest rock dam), the scenic Monkey Falls and Chinnakallar Falls, the restricted Grass Hills National Park, the panoramic Nallamudi Viewpoint, and the peaceful Balaji Temple within a tea estate.',
+                location: 'Location: Anaimalai Hills of the Western Ghats, in the Coimbatore district of Tamil Nadu.'
+            },
+            perurlake : {
+                title: 'perurlake',
+                img: 'assets/perurlake.jpeg',                  
+                desc : 'Perur Lake, also known as Perur-Sundakamuthur Lake, is a 250-acre scenic and historic lake situated on the southwestern edge of Coimbatore, Tamil Nadu, and is believed to have been commissioned by the Chola kings in the 8th or 9th century to regulate the flow of the Noyyal River. The lake is popular for jogging and walking along its 2-kilometer paved pathway, enjoying picturesque sunsets, birdwatching, photography, and even local fishing activities where fresh fish can sometimes be purchased directly from fishermen.',
+                location: 'Location: Perur Lake is located in the southwestern area of Coimbatore, Tamil Nadu, between the neighborhoods of Perur and Kovaipudur.'
+            },
+            carmuseum : {
+                title: 'carmuseum',
+                img: 'assets/carmuseum.jpeg',                  
+                desc : 'The Gedee Car Museum in Coimbatore, part of the G.D. Naidu Museums complex, is a unique attraction showcasing a rich collection of vintage, classic, and international cars. Established in 2015 by G. D. Gopal to honor his father, the renowned inventor and philanthropist G. D. Naidu, the museum celebrates the history and evolution of the automobile industry. Housing over 100 cars from across the world, the museum displays vehicles arranged by country of origin, with renowned brands like Ford, Rolls-Royce, Mercedes, BMW, and Volkswagen.',
+                location: 'Location: 734, Avinashi Rd, President Hall Building, Race Course, Coimbatore.'
+            }
+        };
+
+        function openModal(key) {
+            const data = cardDetails[key];
+            document.getElementById('modal-details').innerHTML = `
+                <h2>${data.title}</h2>
+                <img src="${data.img}" alt="${data.title}" style="width:100%;max-width:350px;border-radius:10px;">
+                <p>${data.desc}</p>
+                <p><strong>${data.location}</strong></p>
+            `;
+            document.getElementById('modal-bg').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('modal-bg').style.display = 'none';
+        }
+        </script>
+
+
+               
+            </div>
+        </section>
+    </main>
+</body>
+</html>
